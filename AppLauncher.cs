@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
+using Microsoft.Win32;
 
 namespace GamepadFixer
 {
@@ -680,8 +681,61 @@ namespace GamepadFixer
             }
             else
             {
-                string defaultIni = "[hidden]\r\nController (Xbox360 For Windows)\r\nController (XBOX 360 For Windows)\r\n";
-                File.WriteAllText(dstIni, defaultIni, new UTF8Encoding(false));
+                var hiddenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    "Controller (Xbox360 For Windows)",
+                    "Controller (XBOX 360 For Windows)",
+                    "Controller (Xbox One For Windows)",
+                    "Xbox Controller",
+                    "Bluetooth LE XINPUT compatible input device",
+                    "Bluetooth XINPUT Compatible Device",
+                    "Wireless Controller",
+                    "DualSense Wireless Controller",
+                    "Pro Controller",
+                    "8BitDo Ultimate Wireless Controller",
+                    "Controller (Gamepad F310)",
+                    "Logitech Dual Action",
+                    "Generic USB Joystick",
+                    "USB Gamepad"
+                };
+
+                string oemPath = @"SYSTEM\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM";
+                foreach (RegistryKey hive in new[] { Registry.CurrentUser, Registry.LocalMachine })
+                {
+                    try
+                    {
+                        using (RegistryKey oemRoot = hive.OpenSubKey(oemPath, false))
+                        {
+                            if (oemRoot == null) continue;
+                            foreach (string subName in oemRoot.GetSubKeyNames())
+                            {
+                                try
+                                {
+                                    using (RegistryKey sub = oemRoot.OpenSubKey(subName, false))
+                                    {
+                                        if (sub == null) continue;
+                                        object val = sub.GetValue("OEMName");
+                                        if (val != null)
+                                        {
+                                            string s = val.ToString().Trim();
+                                            if (!string.IsNullOrEmpty(s)) hiddenNames.Add(s);
+                                        }
+                                    }
+                                }
+                                catch { }
+                            }
+                        }
+                    }
+                    catch { }
+                }
+
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("[hidden]");
+                foreach (string name in hiddenNames)
+                {
+                    sb.AppendLine(name);
+                }
+                File.WriteAllText(dstIni, sb.ToString(), new UTF8Encoding(false));
             }
         }
 
