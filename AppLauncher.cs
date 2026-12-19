@@ -480,7 +480,7 @@ namespace GamepadFixer
                         {
                             try
                             {
-                                string remoteUrl = "https://raw.githubusercontent.com/zexexwashere/gamepad-database/main/game-controls-db.json";
+                                string remoteUrl = "https://raw.githubusercontent.com/zexexwashere/Gamepad-Tools/main/game-controls-db.json";
                                 using (var wc = new System.Net.WebClient())
                                 {
                                     wc.Headers.Add("User-Agent", "GamepadTools/1.0");

@@ -8,7 +8,7 @@ let GAME_CONTROLS_DB = [];
 
 class GameDatabase {
 
-  static DEFAULT_REMOTE_URL = 'https://raw.githubusercontent.com/zexexwashere/gamepad-database/main/game-controls-db.json';
+  static DEFAULT_REMOTE_URL = 'https://raw.githubusercontent.com/zexexwashere/Gamepad-Tools/main/game-controls-db.json';
 
   static STORAGE_KEY = 'gamepad_tools_synced_db';
 
