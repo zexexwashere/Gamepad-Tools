@@ -61,6 +61,24 @@ namespace GamepadFixer
         {
             try
             {
+                int myPid = Process.GetCurrentProcess().Id;
+                foreach (Process other in Process.GetProcessesByName("GamepadTools"))
+                {
+                    try
+                    {
+                        if (other.Id != myPid && !other.HasExited)
+                        {
+                            other.Kill();
+                            other.WaitForExit(1000);
+                        }
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+
+            try
+            {
                 string pidFile = Path.Combine(appDir, "daemon.pid");
                 if (File.Exists(pidFile))
                 {
@@ -155,19 +173,37 @@ namespace GamepadFixer
                     return;
                 }
 
-                string pythonExe = FindPythonExecutable();
+                string bundledDaemon = Path.Combine(appDir, "drift_fix_daemon.exe");
                 int myPid = Process.GetCurrentProcess().Id;
-                Log(string.Format("Starting background fix daemon: {0} (linking to parent PID {1})", pythonExe, myPid));
+                ProcessStartInfo daemonInfo;
 
-                ProcessStartInfo daemonInfo = new ProcessStartInfo
+                if (File.Exists(bundledDaemon))
                 {
-                    FileName = pythonExe,
-                    Arguments = string.Format("drift_fix_daemon.py --parent-pid {0}", myPid),
-                    WorkingDirectory = appDir,
-                    CreateNoWindow = true,
-                    UseShellExecute = false,
-                    WindowStyle = ProcessWindowStyle.Hidden
-                };
+                    Log(string.Format("Starting standalone fix daemon: {0} (linking to parent PID {1})", bundledDaemon, myPid));
+                    daemonInfo = new ProcessStartInfo
+                    {
+                        FileName = bundledDaemon,
+                        Arguments = string.Format("--parent-pid {0}", myPid),
+                        WorkingDirectory = appDir,
+                        CreateNoWindow = true,
+                        UseShellExecute = false,
+                        WindowStyle = ProcessWindowStyle.Hidden
+                    };
+                }
+                else
+                {
+                    string pythonExe = FindPythonExecutable();
+                    Log(string.Format("Starting background fix daemon: {0} (linking to parent PID {1})", pythonExe, myPid));
+                    daemonInfo = new ProcessStartInfo
+                    {
+                        FileName = pythonExe,
+                        Arguments = string.Format("drift_fix_daemon.py --parent-pid {0}", myPid),
+                        WorkingDirectory = appDir,
+                        CreateNoWindow = true,
+                        UseShellExecute = false,
+                        WindowStyle = ProcessWindowStyle.Hidden
+                    };
+                }
                 daemonProcess = Process.Start(daemonInfo);
                 Log(string.Format("Daemon active (PID {0})", daemonProcess.Id));
             }
@@ -202,7 +238,7 @@ namespace GamepadFixer
                 try
                 {
                     apiListener = new TcpListener(IPAddress.Loopback, port);
-                    apiListener.Server.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+                    apiListener.Server.ExclusiveAddressUse = true;
                     apiListener.Start();
                     activePort = port;
                     apiRunning = true;
