@@ -10,11 +10,14 @@ slot_info.json
 blocked_games.json
 fix_config.json
 
-# Compiled binaries, PyInstaller & temporary builds (publish releases on GitHub Releases)
+# Compiled binaries, PyInstaller, installer & temporary builds (publish releases on GitHub Releases)
 GamepadTools.exe
 drift_fix_daemon.exe
 build_exe.bat
+build_installer.bat
+installer.iss
 dist/
+dist_installer/
 build/
 *.spec
 *_updated.exe
