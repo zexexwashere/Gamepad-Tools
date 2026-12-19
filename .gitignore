@@ -16,6 +16,7 @@ drift_fix_daemon.exe
 build_exe.bat
 build_installer.bat
 installer.iss
+HOW_TO_USE.txt
 dist/
 dist_installer/
 build/

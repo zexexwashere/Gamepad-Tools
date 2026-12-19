@@ -4,6 +4,55 @@ A Windows desktop utility to **test gamepads**, **fix stick drift, stutter, and 
 
 ---
 
+## Download
+
+Get the latest Windows x64 **Setup Installer** or **Portable Zip** (no Python required) from the Releases page:
+
+**[Download Latest Release](https://github.com/zexexwashere/Gamepad-Tools/releases)**
+
+---
+
+## How to Use (Simple Step-by-Step Guide)
+
+### First-Time Setup (Only Once)
+1. Install **ViGEmBus** (the virtual controller driver):
+   - If you used the **Setup Installer**, check the box to install **ViGEmBus** at the end.
+   - If you used the **Portable Zip**, open `drivers\x64\` and run `ViGEmBusSetup_x64.msi`.
+
+### Step 1: Create Virtual Controller FIRST
+> **Important:** Make sure your physical controller is **unplugged / disconnected** before you do this!
+
+1. Open **Gamepad Tools** (`GamepadTools.exe`).
+2. Under **Joystick Fix**, click **Create Virtual Controller**.
+3. Wait a moment until it connects and opens the **Tester Cockpit**.
+
+### Step 2: Connect Your Real Controller
+1. Now **plug in** (or connect via Bluetooth) your real controller.
+2. Move your sticks in **Gamepad Tools** to see the cleaned output in real time.
+3. *(Optional)* Click **Fix Filters** to toggle options like **Strict Right-Stick Lock** or **Swap X ↔ Y Buttons**.
+
+### Step 3: Add Your Game's `.exe`
+1. Click **Add Games** (on the home card or inside the Tester Cockpit).
+2. Click **+ Add Game (.exe)** and select your game's `.exe` file.
+3. Make sure the switch next to your game is **ON**.
+4. **Keep Gamepad Tools open** in the background and launch your game!
+
+### Still Using Your Real Controller? (Optional HidHide Setup)
+Most games will automatically use the Virtual Controller after **Step 3**.
+If a game still reads your real controller directly, hide your real controller from all games using **HidHide**:
+
+1. **Download & Install HidHide** from the official Releases page:
+   **https://github.com/nefarius/HidHide/releases**
+   Run the installer and **restart your PC** when asked.
+2. Open **HidHide Configuration Client** from the Windows Start Menu:
+   - **Applications tab**: Click **`+`** and add **`GamepadTools.exe`**, then click **`+`** and add **`drift_fix_daemon.exe`** (or `python.exe` if running from source).
+   - **Devices tab**: Check the box next to your **real physical controller** (do **NOT** check the virtual controller!), and check **"Enable device hiding"** at the bottom.
+3. **Unplug and replug** your real controller once so the hiding takes effect.
+
+Now **only Gamepad Tools** can see your real controller, and every game on your PC will only see your fixed **Virtual Controller**!
+
+---
+
 ## Features
 
 ### 1. Normal Testing
@@ -36,22 +85,16 @@ Forces selected games (`.exe`, x64 or x86) to read **only** your filtered Virtua
 
 ---
 
-## Requirements
+## Requirements (Running from Source)
 - **Windows 10 / 11**
 - **Microsoft Edge** or **Google Chrome** (used as the app UI shell)
 - **Python 3.10+** (for `drift_fix_daemon.py`)
 - **ViGEmBus Driver** (installers included under `vgamepad/win/vigem/install/`)
 
----
-
-## Running & Building from Source
-
-1. Download the latest release from **Releases** (or build `GamepadTools.exe` yourself using .NET Framework `csc.exe`):
-   ```cmd
-   C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /out:GamepadTools.exe /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /r:System.Drawing.dll /win32icon:assets\icons\app.ico /win32manifest:app.manifest AppLauncher.cs
-   ```
-2. Launch `GamepadTools.exe`.
-3. Click **Create Virtual Controller**, then add your games using **Add Games** if a game still reads your physical controller directly.
+Build `GamepadTools.exe` using .NET Framework `csc.exe`:
+```cmd
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /out:GamepadTools.exe /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /r:System.Drawing.dll /win32icon:assets\icons\app.ico /win32manifest:app.manifest AppLauncher.cs
+```
 
 ---
 
