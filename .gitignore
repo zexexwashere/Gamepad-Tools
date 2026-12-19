@@ -1,0 +1,29 @@
+# Logs and runtime state
+*.log
+daemon.log
+launcher.log
+crash.log
+daemon.pid
+slot_info.json
+
+# User-specific local configs
+blocked_games.json
+fix_config.json
+
+# Compiled binaries & temporary builds (publish releases on GitHub Releases)
+GamepadTools.exe
+*_updated.exe
+*.tmp
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Node / Python caches (if used)
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
