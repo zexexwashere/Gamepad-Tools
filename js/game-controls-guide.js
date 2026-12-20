@@ -421,7 +421,7 @@ class GameControlsGuide {
       this.setLayout('xbox');
     }
 
-    if (this.activeGameTitle) this.activeGameTitle.textContent = game.name;
+    if (this.activeGameTitle) this.activeGameTitle.textContent = 'Select a Game';
     this.renderControls(game);
   }
 
